@@ -292,6 +292,7 @@ function PlayersPage() {
               </article>
             ))}
           </div>
+          )}
 
           <div className="mt-16 text-center">
             <p className="text-muted-foreground mb-4">120+ athletes are currently in our program.</p>
