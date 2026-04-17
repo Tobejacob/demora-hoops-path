@@ -43,6 +43,13 @@ export const Route = createRootRoute({
       { name: "author", content: "D'Emora Basketball Academy" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "D'Emora Basketball Academy — Developing Excellence in Nigeria" },
+      { name: "twitter:title", content: "D'Emora Basketball Academy — Developing Excellence in Nigeria" },
+      { name: "description", content: "D'Emora Elite is a professional NBA-inspired website for a youth basketball development academy." },
+      { property: "og:description", content: "D'Emora Elite is a professional NBA-inspired website for a youth basketball development academy." },
+      { name: "twitter:description", content: "D'Emora Elite is a professional NBA-inspired website for a youth basketball development academy." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/5DZQaW1o0HWcwZmIzG1jSlGcr3p1/social-images/social-1776434347691-De_emora_logo.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/5DZQaW1o0HWcwZmIzG1jSlGcr3p1/social-images/social-1776434347691-De_emora_logo.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
