@@ -30,7 +30,7 @@ const TIERS = [
   {
     icon: Heart,
     name: "Support a Player",
-    amount: "$50",
+    amount: "₦25,000",
     period: "/month",
     pitch: "Cover one athlete's training fees, gear and competition entry.",
     perks: [
@@ -44,7 +44,7 @@ const TIERS = [
   {
     icon: Users,
     name: "Sponsor a Program",
-    amount: "$500",
+    amount: "₦250,000",
     period: "/quarter",
     pitch: "Fund a full position group's training block or skill camp.",
     perks: [
@@ -73,10 +73,10 @@ const TIERS = [
 ];
 
 const IMPACT = [
-  { value: "$25", label: "Provides one regulation basketball" },
-  { value: "$120", label: "Funds a full kit for one athlete" },
-  { value: "$600", label: "Covers tournament entry & travel for a team" },
-  { value: "$2,500", label: "Powers one full month of academy operations" },
+  { value: "₦12,500", label: "Provides one regulation basketball" },
+  { value: "₦60,000", label: "Funds a full kit for one athlete" },
+  { value: "₦300,000", label: "Covers tournament entry & travel for a team" },
+  { value: "₦1,250,000", label: "Powers one full month of academy operations" },
 ];
 
 function SupportPage() {

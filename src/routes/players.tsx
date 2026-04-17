@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
 import { PageHero } from "@/components/PageHero";
 import grip from "@/assets/grip.jpg";
 import p1 from "@/assets/player-1.jpg";
 import p2 from "@/assets/player-2.jpg";
 import p3 from "@/assets/player-3.jpg";
 import p4 from "@/assets/player-4.jpg";
-import { TrendingUp, Ruler, Calendar, Star } from "lucide-react";
+import { TrendingUp, Ruler, Calendar, Star, Search, X } from "lucide-react";
 
 export const Route = createFileRoute("/players")({
   head: () => ({
@@ -108,7 +109,34 @@ const PLAYERS: Player[] = [
   },
 ];
 
+function getCategory(position: string): "Guards" | "Wings" | "Forwards" | "Centers" {
+  const p = position.toLowerCase();
+  if (p.includes("guard")) return "Guards";
+  if (p.includes("center")) return "Centers";
+  if (p.includes("forward")) return "Forwards";
+  return "Wings";
+}
+
+const FILTERS = ["All", "Guards", "Wings", "Forwards", "Centers"] as const;
+type Filter = (typeof FILTERS)[number];
+
 function PlayersPage() {
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<Filter>("All");
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return PLAYERS.filter((p) => {
+      const matchesQuery =
+        q === "" ||
+        p.name.toLowerCase().includes(q) ||
+        p.position.toLowerCase().includes(q) ||
+        p.jersey.includes(q);
+      const matchesFilter = filter === "All" || getCategory(p.position) === filter;
+      return matchesQuery && matchesFilter;
+    });
+  }, [query, filter]);
+
   return (
     <>
       <PageHero
@@ -118,33 +146,74 @@ function PlayersPage() {
         image={grip}
       />
 
-      {/* Filters strip */}
+      {/* Search + Filters strip */}
       <section className="py-10 border-b border-white/5">
-        <div className="container-page flex flex-wrap items-center gap-3">
-          <span className="font-display uppercase tracking-wider text-xs text-muted-foreground mr-2">
-            Filter:
-          </span>
-          {["All", "Guards", "Wings", "Forwards", "Centers"].map((f, i) => (
-            <button
-              key={f}
-              type="button"
-              className={`px-4 py-2 text-xs font-display uppercase tracking-wider border transition-colors ${
-                i === 0
-                  ? "border-gold bg-gold text-gold-foreground"
-                  : "border-white/10 text-muted-foreground hover:border-white/30 hover:text-foreground"
-              }`}
-            >
-              {f}
-            </button>
-          ))}
+        <div className="container-page flex flex-col gap-5">
+          <div className="relative max-w-xl">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search players by name, position or jersey #"
+              aria-label="Search players"
+              className="w-full bg-surface/60 border border-white/10 focus:border-gold/60 focus:outline-none text-sm text-foreground placeholder:text-muted-foreground pl-11 pr-11 py-3.5 transition-colors"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-display uppercase tracking-wider text-xs text-muted-foreground mr-2">
+              Filter:
+            </span>
+            {FILTERS.map((f) => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setFilter(f)}
+                className={`px-4 py-2 text-xs font-display uppercase tracking-wider border transition-colors ${
+                  filter === f
+                    ? "border-gold bg-gold text-gold-foreground"
+                    : "border-white/10 text-muted-foreground hover:border-white/30 hover:text-foreground"
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Roster grid */}
       <section className="py-16 md:py-24">
         <div className="container-page">
+          {filtered.length === 0 ? (
+            <div className="text-center py-20 border border-white/5 bg-surface/30">
+              <p className="font-display uppercase tracking-wider text-sm text-muted-foreground">
+                No players match "{query}"
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setFilter("All");
+                }}
+                className="mt-4 text-gold hover:underline text-sm font-display uppercase tracking-wider"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
           <div className="grid md:grid-cols-2 gap-6">
-            {PLAYERS.map((p) => (
+            {filtered.map((p) => (
               <article
                 key={p.name}
                 className="group relative bg-surface border border-white/5 hover:border-gold/50 transition-all duration-500 overflow-hidden"
@@ -223,6 +292,7 @@ function PlayersPage() {
               </article>
             ))}
           </div>
+          )}
 
           <div className="mt-16 text-center">
             <p className="text-muted-foreground mb-4">120+ athletes are currently in our program.</p>
