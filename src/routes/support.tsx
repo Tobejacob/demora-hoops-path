@@ -44,7 +44,7 @@ const TIERS = [
   {
     icon: Users,
     name: "Sponsor a Program",
-    amount: "$500",
+    amount: "₦250,000",
     period: "/quarter",
     pitch: "Fund a full position group's training block or skill camp.",
     perks: [
