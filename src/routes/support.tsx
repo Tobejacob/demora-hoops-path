@@ -30,7 +30,7 @@ const TIERS = [
   {
     icon: Heart,
     name: "Support a Player",
-    amount: "$50",
+    amount: "₦25,000",
     period: "/month",
     pitch: "Cover one athlete's training fees, gear and competition entry.",
     perks: [
