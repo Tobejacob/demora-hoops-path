@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
 import { PageHero } from "@/components/PageHero";
 import grip from "@/assets/grip.jpg";
 import p1 from "@/assets/player-1.jpg";
 import p2 from "@/assets/player-2.jpg";
 import p3 from "@/assets/player-3.jpg";
 import p4 from "@/assets/player-4.jpg";
-import { TrendingUp, Ruler, Calendar, Star } from "lucide-react";
+import { TrendingUp, Ruler, Calendar, Star, Search, X } from "lucide-react";
 
 export const Route = createFileRoute("/players")({
   head: () => ({
