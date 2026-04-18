@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import coaching from "@/assets/coaching.jpg";
 import court from "@/assets/court.jpg";
-import { CheckCircle2 } from "lucide-react";
+import coachJoel from "@/assets/coach-joel.jpg";
+import { CheckCircle2, Trophy, Users, Target } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -114,8 +115,83 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Values */}
+      {/* Meet the Coach */}
       <section className="py-24 md:py-32">
+        <div className="container-page grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/5] overflow-hidden border border-white/5">
+              <img
+                src={coachJoel}
+                alt="Coach Joel Audu Arome, founder and head coach of D'Emora Basketball Academy"
+                className="absolute inset-0 h-full w-full object-cover"
+                width={1024}
+                height={1280}
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <p className="font-display uppercase text-xs tracking-[0.2em] text-gold">
+                  Founder & Head Coach
+                </p>
+                <h3 className="mt-2 font-display font-bold uppercase text-3xl">
+                  Joel Audu Arome
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <p className="heading-eyebrow">Meet The Coach</p>
+            <h2 className="mt-4 font-display font-bold uppercase text-4xl md:text-5xl leading-tight text-balance">
+              The vision behind <span className="text-gold">D'Emora.</span>
+            </h2>
+            <p className="mt-6 text-muted-foreground leading-relaxed text-lg">
+              Joel Audu Arome is the founder and head coach of D'Emora Basketball Academy. Driven
+              by a conviction that Nigerian youth deserve a world-class basketball pathway, he
+              built D'Emora into a structured institution where talent meets discipline, and where
+              every athlete is developed as both a player and a person.
+            </p>
+            <p className="mt-4 text-muted-foreground leading-relaxed text-lg">
+              His coaching philosophy blends NBA-level fundamentals with the values of
+              accountability, character and long-term growth — equipping young athletes to compete
+              at the highest levels while becoming role models off the court.
+            </p>
+
+            <div className="mt-10 grid sm:grid-cols-3 gap-4">
+              <div className="border border-white/5 bg-surface/40 p-5">
+                <Trophy className="h-6 w-6 text-gold" />
+                <p className="mt-3 font-display uppercase tracking-wider text-sm">
+                  Founder
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Architect of the D'Emora development system.
+                </p>
+              </div>
+              <div className="border border-white/5 bg-surface/40 p-5">
+                <Users className="h-6 w-6 text-gold" />
+                <p className="mt-3 font-display uppercase tracking-wider text-sm">
+                  Head Coach
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Leads on-court strategy and player development.
+                </p>
+              </div>
+              <div className="border border-white/5 bg-surface/40 p-5">
+                <Target className="h-6 w-6 text-gold" />
+                <p className="mt-3 font-display uppercase tracking-wider text-sm">
+                  Mentor
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Champions character, discipline and pathway.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="py-24 md:py-32 bg-surface/40">
         <div className="container-page grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden">
